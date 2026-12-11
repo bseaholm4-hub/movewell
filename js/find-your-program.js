@@ -364,6 +364,10 @@
     fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
       .then(function (res) {
         if (res.ok) {
+          // Canonical inquiry event, shared with the contact form, so the
+          // dashboard can count all leads as one metric. Routes through the
+          // fyp:analytics bridge to GA4.
+          track('generate_lead', { form_type: 'find_your_program', program: state.result });
           var name = (document.getElementById('fyp-name').value || '').trim().split(' ')[0];
           document.getElementById('fyp-confirm-title').textContent =
             name ? 'Thanks ' + name + ', we\'ve got your details.' : 'Thanks, we\'ve got your details.';

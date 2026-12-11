@@ -35,6 +35,10 @@ document.addEventListener('DOMContentLoaded', function () {
     })
       .then(function (response) {
         if (response.ok) {
+          // Record the inquiry in GA4 (aggregate only, no message content)
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', 'generate_lead', { form_type: 'contact', contact_pref: pref });
+          }
           // Show the thank-you screen in place of the form
           if (confirm) {
             form.hidden = true;
